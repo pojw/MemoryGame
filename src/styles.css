@@ -1,192 +1,252 @@
-
-
-html body{margin: 0;
-padding: 0;
-background-image: url('./assets/Devil_Fruit_Infobox.webp');
-background-size:cover
-;
-background-repeat: no-repeat;
-background-position: center;
-
+@font-face {
+  font-family: "Rye";
+  src: url("./assets/rye.woff2") format("woff2");
+  font-display: swap;
 }
 
-img{height: 100px;
-
-
-    width: 100px;
+:root {
+  --sea: #0d3b4f;
+  --deep: #082736;
+  --foam: #d5e8e6;
+  --paper: #f0dcae;
+  --paper-edge: #c9a566;
+  --ink: #3a2413;
+  --red: #b3261e;
+  --straw: #f2bd4b;
+  --flip: 500ms; /* keep in step with FLIP_MS in game.js */
+  --display: "Rye", Georgia, serif;
 }
 
-.container{
-    height: 100vh;
-    width: 100vw;
+* { box-sizing: border-box; }
 
-    display :grid;
-    grid-template-rows: 10% 50% 10%;
-}
-.details{
-display:flex;
-align-items: center;
-justify-content: end;
-padding-right: 90px;
-font-size:22px;
-font-weight: 700
-;
-
-}
-.score{
-    background-color: rgb(177, 198, 201);
-    border-radius: 10px;
-    height: 70px;
-    width: 190px;
-    
-}
-.scoreDetail{
-    display:flex;
-    justify-content: space-between;
-    padding-right: 10px;
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--foam);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-
-.options{
-
-    display:flex;
-    height:40vh;
-    align-items: end;
-    justify-content: center;
-    width: 100vw;
-    gap:25px;
-}
-.mode{
-    width: 100vw;
-    align-items: center;
-    justify-content: center;
-    
-    display:flex;
-    gap:10px;
-    background-color: rgb(177, 198, 201);
-    height: 35px;
-
-
-}
-.modeButtons{
-    color:rgb(8, 78, 170);
-    font-size: 17px;
-
+/* Fixed layer, because iPhones ignore background-attachment: fixed */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgb(8 39 54 / 0.62), rgb(8 39 54 / 0.8)),
+    url("./assets/Devil_Fruit_Infobox.webp") center / cover;
 }
 
-.modeButtons:hover{
-    background-color:rgba(206, 138, 36, 0.596);
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; }
+
+.game {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.card{
-    height: 150px;
-    width: 150px;
- 
-    display: grid;
-    align-items: center;
-    justify-items: center;    ;    margin:15px;
-    border: 3px solid transparent;
-
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
 }
 
-.card:hover{
-    border-radius: 20px;
-    border-color: rgb(27, 147, 226); ;
+h1 { color: var(--straw); font-size: clamp(1.6rem, 4.5vw, 2.5rem); line-height: 1.1; }
+
+.stats { display: flex; gap: 28px; }
+.stats dt { font-size: 0.85rem; }
+.stats dd { font-family: var(--display); font-size: 1.5rem; color: #fff; }
+
+main { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+.round-info { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.round-info h2 { font-size: 1.25rem; color: #fff; }
+
+.table { position: relative; flex: 1; display: grid; place-items: center; min-height: 300px; }
+
+.board {
+  --card: 170px;
+  --gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  max-width: calc(5 * var(--card) + 4 * var(--gap));
+}
+.board[data-size="6"] { max-width: calc(3 * var(--card) + 2 * var(--gap)); }
+.board[data-size="8"] { max-width: calc(4 * var(--card) + 3 * var(--gap)); }
+
+.card {
+  width: var(--card);
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  perspective: 900px;
+  cursor: pointer;
+}
+.card:disabled { cursor: default; }
+
+.card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--flip) ease-in-out;
+}
+.is-up .card-inner { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  border-radius: 8px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.35);
 }
 
-.cards{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap:15px
-    ;
-    flex-wrap: wrap;
+.card-back {
+  align-items: center;
+  justify-content: center;
+  background: var(--red);
+  border: 6px solid var(--paper);
+  color: var(--straw);
+}
+.card-back svg { width: 62%; }
 
+/* The wheels turn while the fruits load or shuffle: wait until they stop */
+.is-busy .card-back svg, .spinner svg { animation: turn 1.6s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+
+.card-front {
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  transform: rotateY(180deg);
 }
 
-.restart{
-    color:rgb(219, 30, 93)
-    ;
-    font-size: 17px;
+.card-art {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  background: #fff8e6;
+  border: 2px solid var(--paper-edge);
+}
+.card-art img, .card-art svg { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 
-}@media (max-width: 600px) {
-    .card {
-        width: 100px;
-        height: 100px;
-        margin: 10px;
-    }
+.card-name {
+  min-height: 2.4em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-.restart:hover{
-    background-color: rgb(26, 24, 24);
+@media (hover: hover) {
+  .card:enabled:hover { translate: 0 -5px; }
+  .card { transition: translate 150ms ease-out; }
 }
 
-.info{
-    font-size: 60px;
-    text-align: center;
-    padding: 10px;
-    padding-top:30px
-
-}
-.cardSection{
-    display: grid;
-
+.is-wrong .card-front { background: #f3b3a6; }
+.is-wrong { animation: shake 400ms; }
+@keyframes shake {
+  25% { translate: -7px 0; }
+  50% { translate: 7px 0; }
+  75% { translate: -4px 0; }
 }
 
-@media (max-width: 600px) {
-
-    .container {
-        grid-template-rows: auto auto auto; /* less strict layout */
-    }
-
-    .details {
-        padding-right: 20px;
-        font-size: 18px;
-    }
-
-    .score {
-        width: 150px;
-        height: 60px;
-    }
-
-    .card {
-        width: 100px;
-        height: 100px;
-        margin: 10px;
-    }
-
-    .cards {
-        flex-wrap: wrap;       /* allow wrap on iPhone */
-        padding: 5px;
-        gap: 10px;
-    }
-
-    .info {
-        font-size: 30px;
-        padding: 10px;
-    }
-    .options{
-    width: 100vw;
-    height: fit-content;
-
+.panel, .loading {
+  position: absolute;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.55);
+  text-align: center;
 }
-.mode{
-    width: 100vw;
-    align-items: center;
-    justify-content: center;
-    
-    display:flex;
-    background-color: rgb(177, 198, 201);
-    height: fit-content;
-    font-size: 14px;
+.loading { display: flex; align-items: center; gap: 12px; padding: 14px 22px; font-weight: 600; }
+.spinner { width: 34px; height: 34px; color: var(--red); }
+.panel {
+  width: min(380px, 92%);
+  padding: 28px 24px;
+  animation: panel-in 250ms 350ms ease-out backwards;
+}
+@keyframes panel-in { from { opacity: 0; transform: translateY(12px); } }
+.panel h3 { font-size: 1.6rem; line-height: 1.15; color: var(--red); }
+.panel p { margin: 12px 0 20px; line-height: 1.45; }
+.panel button {
+  min-height: 46px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--red);
+  color: #fff;
+  font: 600 1rem system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+}
+.panel button:hover { background: #8f1c16; }
 
+/* Difficulty and restart */
+.options { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.options button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--paper);
+  border-radius: 6px;
+  background: var(--deep);
+  color: var(--paper);
+  font: 600 1rem system-ui, -apple-system, sans-serif;
+  cursor: pointer;
 }
-.modeButtons{
-    height: fit-content;
-            font-size: 14px;
+.options button:hover { background: var(--sea); }
+.options button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+.options .restart { border-color: var(--red); background: var(--red); color: #fff; margin-left: 14px; }
+.options .restart:hover { background: #8f1c16; }
+.options button:disabled { opacity: 0.5; cursor: default; }
 
+:focus-visible { outline: 3px solid var(--straw); outline-offset: 3px; }
+.panel :focus-visible { outline-color: var(--ink); }
+
+@media (max-width: 640px) {
+  .game { padding: 14px; gap: 14px; }
+  .board, .board[data-size="8"] {
+    --gap: 8px;
+    --card: min(130px, calc((100vw - 28px - 2 * var(--gap)) / 3));
+    max-width: calc(3 * var(--card) + 2 * var(--gap));
+  }
+  .options { gap: 8px; }
+  .options button { padding: 0 12px; font-size: 0.9rem; }
+  .options .restart { margin-left: 0; }
+  .card-front { padding: 5px; gap: 4px; }
+  .card-back { border-width: 4px; }
+  .card-name { font-size: 0.75rem; }
 }
-.restart{
-    font-size: 14px;
-}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card-inner { transition: none; }
+  .is-wrong, .panel { animation: none; }
+  .is-busy .card-back svg, .spinner svg { animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
 }

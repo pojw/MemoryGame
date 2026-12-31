@@ -1,27 +1,11 @@
+import { ROUNDS } from "../game"
 
-
-
-export default function Details({currentScore,highScore}){
-
-
-    return(
-        <div className="details"> 
-
-        <div className="score">
-            <div className="scoreDetail">
-            <div>Current Score</div>
-<div> {currentScore}</div>
-
-            </div>
-            <div className="scoreDetail">
-            <div>Highest Score </div>
-<div>{highScore}</div>
-
-            </div>
-        </div>
-
-        </div>
+export default function Details({ round, currentScore, highScore }) {
+    return (
+        <dl className="stats">
+            <div><dt>Round</dt><dd>{round + 1}/{ROUNDS}</dd></div>
+            <div><dt>Score</dt><dd>{currentScore}</dd></div>
+            <div><dt>Highest</dt><dd>{highScore}</dd></div>
+        </dl>
     )
-
-
 }

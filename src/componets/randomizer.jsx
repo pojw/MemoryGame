@@ -1,30 +1,12 @@
-//radnomizer
+//randomizer
 import shuffleArray from "./ArrayShuffel"
-export default function randomizer(fruits,clickFruit,mode){
 
-    //take in fruits and enxure one has not been clicked on 
+// Pick the cards to show next. At least one is always a fruit that has not been
+// picked yet, so there is always a right answer on the table.
+export default function randomizer(fruits, picked, amount) {
+    const fresh = shuffleArray(fruits.filter((fruit) => !picked.includes(fruit.id)))
+    if (fresh.length === 0) return []
 
-    let amount={7:3,10:4,15:5,25:7}
-    let shown=new Set()
-    let j=0
-    if(clickFruit.size>=fruits.length){
-        return []
-    }
-    while(shown.size<amount[mode]){
-        //ensure first option is valid 
-
-        if(shown.size==0)
-        {
-            let i=0
-        while(clickFruit.has(fruits[i])){
-            i++
-            continue
-        }
-        shown.add(fruits[i])
-        }
-    if(!shown.has(fruits[j])&&j<fruits.length){shown.add(fruits[j])}
-            j = (j + 1) % fruits.length;
-    }
-    let shuffled=shuffleArray(Array.from(shown))
-    return shuffled
+    const others = shuffleArray(fruits.filter((fruit) => fruit !== fresh[0]))
+    return shuffleArray([fresh[0], ...others.slice(0, amount - 1)])
 }

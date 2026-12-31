@@ -1,16 +1,29 @@
-# React + Vite
+# Devil Fruit Memory
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A One Piece memory game built with React. Pick every devil fruit once, and don't pick the same one twice. The cards flip over and change after each pick, and there are three rounds to clear.
 
-Currently, two official plugins are available:
+There are four modes: Easy, Normal, Hard and Impossible. Harder modes put more cards on the table and give you more fruits to remember.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## The story
 
-## React Compiler
+I wanted a project where I had to work with a real API instead of made-up data. I like One Piece, so I found the [One Piece API](https://api.api-onepiece.com/v2/fruits/en), picked the devil fruits, and built a memory game around them.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+A real API doesn't always give you what you expect. It can be slow, it can fail, and the data can have holes in it. Most of the fruits in this one don't even have a picture. The game had to keep working anyway, and that turned into the real point of the project.
 
-## Expanding the ESLint configuration
+## What I gained
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Fetching data from a real API and using it in React
+- Handling errors, so a failed request shows a message and a "Try again" button instead of a blank page
+- Dealing with missing data, like fruits with no picture
+- Using state to keep track of the picks, the score and the rounds
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+## Note
+
+I later went back and had Claude help with the UI design, along with some bug fixes, the rounds and the loading animation.
