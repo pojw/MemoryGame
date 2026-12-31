@@ -6,7 +6,7 @@ There are four modes: Easy, Normal, Hard and Impossible. Harder modes put more c
 
 ## The story
 
-I wanted a project where I had to work with a real API instead of made-up data. I like One Piece, so I found the [One Piece API](https://api.api-onepiece.com/v2/fruits/en), picked the devil fruits, and built a memory game around them.
+This was a project from [The Odin Project](https://www.theodinproject.com/), and the goal was to work with a real API instead of made-up data. I like One Piece, so I found the [One Piece API](https://api.api-onepiece.com/v2/fruits/en), picked the devil fruits, and built a memory game around them.
 
 A real API doesn't always give you what you expect. It can be slow, it can fail, and the data can have holes in it. Most of the fruits in this one don't even have a picture. The game had to keep working anyway, and that turned into the real point of the project.
 
